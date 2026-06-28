@@ -76,6 +76,7 @@ Read these files as needed:
 - `references/title-shortener.md` when the task is a WeChat 21:9+1:1 cover pair, or any cross-platform reuse — derives the 1:1 short title from the long one (5-step extraction, 4 patterns, anti-patterns, sizing on `.poster.square`).
 - `references/category-cookbook.md` to route a user-named Rednote category (旅行 / 职场 / 游戏 / 影视 / 彩妆 / 美食 / 穿搭 / 家居 / 健身 / 情感 / 推荐) to applicable recipes and to confirm scope.
 - `references/web-sourced-images.md` when the Step 1 no-image gate lands on B (web-sourced), or when web-sourced fallback images are needed; use it for source priority, fetching, provenance, and attribution handling.
+- `references/ai-generated-images.md` when the Step 1 no-image gate lands on C (AI-generated), or when a missing visual must be generated; use it for fit checks, prompt shape, asset handling, and QA.
 - `references/qa-checklist.md` before delivering final images.
 
 ## Workflow
@@ -223,7 +224,7 @@ Editorial dark covers (e.g. game journals on key art) and Swiss covers with hero
 When the user has no images:
 
 - This branch only runs if the Step 1 "三选一" gate landed on B (web-sourced) or C (AI-generated). Never silently fall into B or C — the user picked one.
-- For C (AI-generated): use generated bitmaps only where they add real value, usually 1-2 pages. Generate images that match the page's visual role, not generic decoration. Keep generated images free of embedded titles, page numbers, logos, or fake UI labels unless explicitly needed.
+- For C (AI-generated): read `references/ai-generated-images.md`, then generate only role-specific bitmap assets for the pages that need them. Keep generated images out of final-poster duties: no embedded titles, page numbers, logos, or fake UI labels unless explicitly needed.
 - For B (web-sourced): read `references/web-sourced-images.md`, fetch suitable images, record every source in `assets/SOURCES.md`, and ask the user whether to add attribution before finalizing the design.
 
 ### 7. Deliver
