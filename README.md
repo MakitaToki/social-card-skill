@@ -265,13 +265,33 @@ guizang-social-card-skill/
 - 小红书 / Rednote 信息流里"克制反而吃香"的内容样本
 - 歸藏的图文卡片实践
 
+## 本 Fork 已提交改动
+
+这个分支基于原项目继续强化 Agent 可预测性,重点不是增加自由度,而是把容易漂移的规则和版式沉淀成更清晰的 reference、starter 与脚本。
+
+- **精简顶层 `SKILL.md`**:把 Web-sourced images 的长规则拆到 [`references/web-sourced-images.md`](./references/web-sourced-images.md),顶层只保留触发条件和 provenance 要求。对应提交:`18887b3 refactor: move web-sourced image rules to reference`
+- **拆出 AI 生成图片规则**:新增 [`references/ai-generated-images.md`](./references/ai-generated-images.md),把 C 模式下 AI 生成图片的适用场景、限制、prompt、落盘和 QA 规则从主流程下沉。对应提交:`e79c2ee Add AI-generated image reference for C mode`
+- **新增 M16B 主视觉能力**:在 [`references/layout-recipes.md`](./references/layout-recipes.md) 里把 M16 拆成 M16A Photo Cover 和 M16B Key Art Cover,明确游戏 / 影视 / 角色 key art 可以走 Editorial + Midnight Ink。新增 [`assets/recipe-starters/editorial-midnight-ink-m16-keyart-cover.html`](./assets/recipe-starters/editorial-midnight-ink-m16-keyart-cover.html) 作为暗调主视觉 starter。
+- **新增模板生成脚本**:新增 [`scripts/create-themed-starter.mjs`](./scripts/create-themed-starter.mjs),按单个主题生成任务模板,只替换 `data-theme` / `data-accent`;新增 [`scripts/sync-recipe-starters.mjs`](./scripts/sync-recipe-starters.mjs),用于从 seed 同步 recipe starter。对应提交:`cd9dfe9 feat: add themed and key art starter generators`
+
 ## Roadmap
 
-- 补充更多 Editorial 长内容下的字号上限冒烟测试
-- 扩展 Swiss 数据类版式(更多图表骨架)
-- AI 出图后处理:渲染后主动询问是否做局部修复 / 整张重出
-- 增加更多小红书品类的官方推荐版式包(目前 11 个里 7 个端到端可用)
-- 整理 WorkBuddy 等平台上架版本
+### 近期
+
+- 为全部 28 个 layout recipes 建立 model-facing recipe starters:`M01-M16`、`S01-S12`。
+- 每个 starter 都应该是可直接复制到任务目录的 HTML,模型只替换占位文案、图片、数据,不重新发明版式。
+- 优先模板化高风险版式:`M16B` 主视觉、`S08 Image Hero`、`S04 Browser Mock`、`S10 Chart`、`S12 Matrix`、`M06 Evidence Wall`。
+- 主题颜色不为每个 recipe 复制多份 HTML,继续用 `scripts/create-themed-starter.mjs` 在任务开始时锁定单个主题。
+- 每个 starter 增加最小渲染验证,确保 3:4 画布、文字不溢出、图片不遮挡主体、validator clean。
+- 补充更多 Editorial 长内容下的字号上限冒烟测试。
+- 扩展 Swiss 数据类版式,补充更多图表骨架。
+
+### 后续
+
+- AI 出图后处理:渲染后主动询问是否做局部修复 / 整张重出。
+- 增加更多小红书品类的官方推荐版式包,让品类路由能直接落到 recipe 组合。
+- 整理 WorkBuddy 等平台上架版本。
+- 长期目标是让 skill 的生产路径从"模型设计页面"变成"模型选择 recipe + theme,然后替换内容",降低输出漂移。
 
 ## FAQ
 
