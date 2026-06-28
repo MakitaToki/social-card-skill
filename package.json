@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "sync:recipe-starters": "node scripts/sync-recipe-starters.mjs",
     "validate": "node validate-social-deck.mjs"
   },
   "keywords": [],

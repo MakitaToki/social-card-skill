@@ -335,18 +335,25 @@ Adapt for 21:9: switch to left/right split (use `.col-2` grid). Adapt for 1:1: u
 
 ### M16 Image-Led Cover (Full-Bleed Hero)
 
-Best for **lifestyle, image-heavy** content where the user has 1+ excellent photos: 旅行目的地 / 户外场景 / 自家成菜 / 家居一角 / 情感场景照. Photo fills the canvas; title rides on top with restraint. This is what M01 is **not** — M01 splits the canvas into photo + text blocks. M16 lets the photo own the canvas.
+M16 lets the image own the canvas: one photo or key visual fills the whole poster, and the title rides on top with restraint. This is what M01 is **not** — M01 splits the canvas into photo + text blocks.
 
-**Reference look**: Kinfolk / Cereal / Apartamento / Monocle covers. Quiet photo, serif title, paper-cream text, generous negative space, asymmetric placement. **NOT** game key-art with heavy black gradient. **NOT** travel poster with chunky bold caption.
+M16 has two branches:
+
+- **M16A Editorial Photo Cover** — lifestyle and real-photo covers: 旅行目的地 / 户外场景 / 自家成菜 / 家居一角 / 情感场景照. Reference look: Kinfolk / Cereal / Apartamento / Monocle covers. Quiet photo, serif title, paper-cream text, generous negative space, asymmetric placement.
+- **M16B Editorial Key Art Cover** — game / film / character key art / dark cinematic visuals. Use Editorial + **Midnight Ink** by default. It allows a localized dark image-toned tint when needed, but still forbids chunky poster typography, pure-white titles, and full-canvas heavy black gradients.
 
 **Required**: `references/image-overlay.md` Rule 1 Steps 1-4 must all pass. The first gate (photo selection) is the hardest — most photos fail it.
 
+**M16B starter**: for game key art covers, start from `assets/recipe-starters/editorial-midnight-ink-m16-keyart-cover.html` when available. It provides the rough full-bleed structure, subject-map placeholder, bottom-title placement, and localized tint setup; refine the image, crop, title, and safe-zone after inspecting the actual key art.
+
+**M16B replaceable copy slots**: the starter intentionally uses bracketed placeholders. Replace the top metadata (`[系列/栏目占位]`, `[内容类型占位]`), eyebrow pair (`[眉标题占位] · [主题标签占位]` — keep the middle dot as the separator), main title (`[标题占位]`), and bottom metadata (`[左侧元信息占位]`, `[右侧元信息占位]`) for each task. Keep the `data-theme="midnight-ink"` attribute, full-bleed image structure, subject-map comment, paper-cream title color, and localized tint mechanics unless the actual key art requires a documented safe-zone adjustment.
+
 ### Photo qualification (gate before choosing M16)
 
-Run both tests on the user's photo. Both must pass, or **switch to M01** (split-layout) instead of forcing M16.
+Run both tests on the user's photo or key visual. Both must pass, or **switch to M01** (split-layout) instead of forcing M16.
 
 1. **Quiet-zone test**: photo has a band of ≥30% canvas (full width × ≥30% height, or full height × ≥30% width) that is low-detail / out-of-focus / uniform. This is where the title will land.
-2. **Light test**: photo carries atmospheric/restrained light — overcast, dawn fog, golden hour, forest understory, dusk silhouette, film softness. Reject high-saturation noon shots, on-camera flash, generic tourist snaps.
+2. **Light test**: photo carries atmospheric/restrained light — overcast, dawn fog, golden hour, forest understory, dusk silhouette, film softness. For M16B, dark game / film key art passes when it has a coherent cinematic light direction and at least one safe title zone. Reject high-saturation noon shots, on-camera flash, generic tourist snaps, or game art with no readable safe zone.
 
 If only one passes: try M01. If neither: ask user for a different photo, or use M01 with a smaller `.frame-img` slot. **Do not "fix it with a mask."**
 
@@ -482,7 +489,7 @@ Never run two M16 in a row. After a full-bleed photo the eye needs text. P2 must
 - Putting Mode A's bottom title across someone's torso when the subject is in the lower third — re-run subject map and switch to Mode C, or change `object-position: center 70%`.
 - Mode C with a heavy backdrop plate behind the corner title — defeats the point of having a great photo. Use vignette only.
 - Using Mode B on a photo where the subject's silhouette is **irregular** (trees with sideways branches, scattered objects) — the "side column" won't be wide enough to be a true safe zone. Switch to Mode A or D.
-- Adding a full-canvas vertical falloff "just in case." Mask-by-default kills the editorial look. The fix is photo selection, not opacity.
+- Adding a full-canvas vertical falloff "just in case." Mask-by-default kills the editorial look. For M16B, use only localized dark tint around the title zone, never a full-screen black wash.
 - Setting title weight 700+ or pure-white text — both are anti-pattern in Editorial M16.
 - Running M16 on every cover. M16 is for **image-heavy lifestyle**. Product/tech/AI release covers still belong to S01 / S03 / M01.
 
